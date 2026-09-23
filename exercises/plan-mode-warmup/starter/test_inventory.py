@@ -1,5 +1,12 @@
-"""Basic tests for inventory module — some are missing, some will fail."""
-from inventory import add_item, get_total_value, find_low_stock, generate_report
+"""Basic tests for the inventory module."""
+from inventory import (
+    add_item,
+    apply_discount,
+    find_low_stock,
+    generate_report,
+    get_total_value,
+    remove_item,
+)
 
 
 def test_add_item():
@@ -14,6 +21,26 @@ def test_total_value():
     add_item(inv, "Widget", 10, 2.50)
     add_item(inv, "Gadget", 5, 10.00)
     assert get_total_value(inv) == 75.00
+
+
+def test_remove_existing_item():
+    inv = {}
+    add_item(inv, "Widget", 10, 2.50)
+    remove_item(inv, "Widget")
+    assert "Widget" not in inv
+
+
+def test_remove_missing_item_does_not_raise_error():
+    inv = {}
+    remove_item(inv, "Widget")
+    assert inv == {}
+
+
+def test_apply_discount_uses_percentage():
+    inv = {}
+    add_item(inv, "Widget", 10, 100.00)
+    apply_discount(inv, "Widget", 50)
+    assert inv["Widget"]["price"] == 50.00
 
 
 def test_find_low_stock():
