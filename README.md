@@ -1,286 +1,177 @@
 # OpenAI Codex Training
 
-A hands-on training course for using OpenAI Codex across the CLI, app, IDE extensions, and cloud workflows.
+Hands-on materials for a five-hour workshop on using OpenAI Codex in real software-development workflows.
 
-## Course Overview
+The course combines a Slidev presentation with guided labs in Java, Python, TypeScript, Docker, Agent Skills, and the Model Context Protocol (MCP). It is designed for developers who are comfortable at a command line and want practical experience working with Codex safely and effectively.
 
-This 5-hour hands-on workshop covers installation, authentication, safe agent workflows, configuration, MCP servers, skills, cloud tasks, and practical development labs.
+## What You Will Learn
 
-### What You'll Learn
+By the end of the workshop, you will be able to:
 
-- 🚀 **Installation & Setup**: CLI, app, IDE, ChatGPT login, and API-key authentication
-- 🛡️ **Safety & Security**: Sandbox modes, approval policies, trusted projects, and reviews
-- 🎯 **Core Features**: AGENTS.md guidance, custom prompts, profiles, and session resumption
-- ⚡ **Agent Skills**: Reusable workflow bundles with scripts, references, and assets
-- 🔧 **Advanced Capabilities**: MCP integration, Codex Cloud, local OSS models, and CI/CD workflows
-- 💻 **Practical Skills**: Real-world exercises in Java, Python, and TypeScript
+- install and authenticate the Codex CLI;
+- guide Codex with effective prompts and `AGENTS.md` files;
+- choose appropriate sandbox and approval settings;
+- plan, steer, review, and resume agentic coding sessions;
+- use Codex to generate, refactor, test, and review code;
+- create reusable Agent Skills;
+- connect current documentation and external tools through MCP; and
+- use Codex in local, cloud, and CI/CD workflows.
 
 ## Prerequisites
 
-- Command-line experience
-- Basic programming knowledge in at least one language
-- Git familiarity
-- Docker (for advanced exercises)
+For the presentation and introductory exercises, you need:
 
-## Repository Structure
+- Git;
+- Node.js 20 or later with npm;
+- the latest Codex CLI; and
+- a ChatGPT account or OpenAI API key for authentication.
 
-```
-codex-training/
-├── slides.md                     # Slidev presentation (160+ slides)
-├── exercises/                    # Hands-on labs with starter code
-│   ├── plan-mode-warmup/        # Lab 0: Plan mode and steering warm-up
-│   ├── java-spring-boot/        # Lab 1: Spring Boot REST API
-│   ├── python-refactoring/      # Lab 2: Legacy code refactoring
-│   ├── react-forms/             # Lab 3: React TypeScript forms
-│   ├── microservices/           # Lab 4: Multi-language microservices
-│   ├── skills-creation/         # Lab 5: Create custom Codex skills
-│   └── mcp-context7/            # Lab 6: Connect current docs through MCP
-├── config-examples/              # Sample configurations
-│   ├── basic-config.toml        # Minimal setup for beginners
-│   └── advanced-config.toml     # Full features with MCP, profiles
-├── prompts/                      # Custom prompt templates
-│   └── *.md                     # security-audit, test-gen, etc.
-├── docs/                         # Reference documentation
-│   ├── TROUBLESHOOTING.md       # Common issues and solutions
-│   └── MODEL-SELECTION.md       # Cost/performance guide
-├── .github/workflows/            # CI/CD examples
-│   └── codex-review.yml         # Automated PR review with Codex
-└── exports/                      # Slide exports (PDF)
-```
+Individual labs may also require Java 17, Python 3.11+, Go 1.21+, Maven, Docker, and Docker Compose. See the [exercise setup guide](./exercises/SETUP.md) for details.
 
 ## Quick Start
 
 ### 1. Install Codex
 
+Choose one installation method:
+
 ```bash
-# Official install script (macOS/Linux)
-curl -fsSL https://chatgpt.com/codex/install.sh | sh
-
-# Via npm
-npm install -g @openai/codex
-
-# Via Homebrew (macOS/Linux)
+# Homebrew
 brew install --cask codex
 
-# Verify installation
+# npm
+npm install -g @openai/codex
+
+# Official installer for macOS and Linux
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+Then verify the installation and sign in:
+
+```bash
 codex --version
-```
-
-### 2. Authenticate
-
-```bash
-# ChatGPT account (recommended)
 codex login
-
-# Or store an API key with Codex
-printenv OPENAI_API_KEY | codex login --with-api-key
 ```
 
-### 3. Run Your First Command
+### 2. Run the Presentation
 
 ```bash
-codex "Create a hello world function in Python"
-```
-
-### 4. Start the Training
-
-```bash
-# Clone this repository
-git clone https://github.com/kousen/codex-training
+git clone https://github.com/kousen/codex-training.git
 cd codex-training
-
-# Install dependencies for slides
-npm install
-
-# Start the presentation
+npm ci
 npm run dev
-
-# Open browser to http://localhost:3030
 ```
 
-## Exercises
+Slidev opens the presentation at `http://localhost:3030`.
 
-### Lab 0: Planning and Steering Warm-Up
-Learn the current Codex interaction model before the larger labs:
-- Ask Codex to propose a plan before editing
-- Steer an in-flight task with follow-up messages
-- Inspect permissions, model choice, and diffs with slash commands
-
-**Time**: 15-20 minutes
-
-### Lab 1: Spring Boot REST API
-Build a complete task management API with Spring Boot, including:
-- CRUD operations with validation
-- H2 database integration
-- OpenAPI documentation
-- Comprehensive test suite
-
-**Time**: 60-90 minutes
-
-### Lab 2: Python Code Refactoring
-Transform legacy Python code using modern best practices:
-- Add type hints and documentation
-- Implement design patterns
-- Create pytest test suite
-- Setup code quality tools
-
-**Time**: 45-60 minutes
-
-### Lab 3: React TypeScript Forms
-Create a production-ready registration form with:
-- React Hook Form + Zod validation
-- Accessibility compliance
-- Multi-step workflow
-- Full test coverage
-
-**Time**: 45-60 minutes
-
-### Lab 4: Microservices Architecture
-Build an event-driven microservices system with:
-- Multiple languages (Node.js, Python, Go, Java)
-- RabbitMQ message queue
-- Docker orchestration
-- API gateway
-
-**Time**: 90-120 minutes
-
-### Lab 5: Skills Creation
-Create a custom Codex skill using `$skill-creator`:
-- SKILL.md format with YAML frontmatter
-- Conventional commit message generator
-- Team sharing via repository
-
-**Time**: 30 minutes
-
-### Lab 6: MCP Servers with Context7
-Connect Codex to current library documentation:
-- Add Context7 as an MCP server
-- Inspect configured MCP tools
-- Use current React Hook Form, Zod, pytest, and Spring docs in prompts
-
-**Time**: 15-20 minutes
-
-## Key Codex Features Covered
-
-### Core Features
-- ✅ Terminal UI navigation
-- ✅ Sandbox modes and approval policies
-- ✅ Project memory with AGENTS.md
-- ✅ Custom prompts and profiles
-- ✅ Session management and resumption
-
-### Agent Skills
-- ✅ Creating reusable skill bundles
-- ✅ SKILL.md format and structure
-- ✅ Explicit (`$skill-name`) and implicit invocation
-- ✅ Built-in skills: `$skill-creator`, `$skill-installer`
-- ✅ Skills vs prompts comparison
-
-### Advanced Features
-- ✅ Model Context Protocol (MCP)
-- ✅ OpenAI models plus local OSS providers through Ollama or LM Studio
-- ✅ Running as MCP server
-- ✅ Codex App, IDE extensions, and Codex Cloud workflows
-- ✅ CI/CD integration
-- ✅ Non-interactive execution
-
-### Configuration
-- ✅ TOML configuration files
-- ✅ Project-local config (`.codex/config.toml`)
-- ✅ Environment variables
-- ✅ Shell environment policies
-- ✅ Notification systems
-
-## Tips for Success
-
-1. **Start Conservatively**: Use `workspace-write` with `on-request`, or `read-only` for review-only tasks
-2. **Use AGENTS.md**: Provide context for better results
-3. **Create Profiles**: Separate development/production configurations
-4. **Review Generated Code**: Never blindly accept AI suggestions
-5. **Leverage MCP**: Pull current documentation and project data into prompts
-6. **Test Thoroughly**: Always verify generated code works correctly
-
-## Useful Commands Reference
+### 3. Start the Labs
 
 ```bash
-# Basic usage
-codex                          # Interactive mode
-codex "prompt"                 # Start with initial prompt
-codex exec "prompt"            # Execute and exit
-codex resume                   # Resume session picker
-codex resume --last            # Resume most recent session
-codex update                   # Update the CLI
-
-# Configuration
-codex --profile development    # Use specific profile
-codex --sandbox read-only      # Set sandbox mode
-codex --model gpt-5.6-sol      # Current frontier default (codex debug models lists your catalog)
-codex --strict-config          # Fail fast on stale/unknown config keys
-codex --search "latest docs"   # Enable live web search for that run
-
-# Advanced
-codex mcp list                 # List configured MCP servers
-codex mcp login server-name    # OAuth login for supported MCP servers
-codex mcp-server               # Expose Codex as an MCP server (deprecated in 0.149; expect a warning)
-codex doctor                   # Diagnose install, config, auth, and runtime health
-codex cloud exec "prompt"      # Launch a cloud task
-codex cloud diff               # Inspect cloud task changes
-codex cloud apply              # Apply cloud task changes locally
-codex login --device-auth      # Device-auth flow for remote/headless environments
-codex review --uncommitted     # Review local changes
-codex review --base main       # Review your branch against main
+cd exercises/plan-mode-warmup
+codex
 ```
 
-Inside an interactive Codex session, you can also invoke skills directly:
+Follow the instructions in that lab's `README.md`. Each exercise provides a progression of prompts and, where appropriate, starter code and project-specific `AGENTS.md` guidance.
+
+## Workshop Labs
+
+| Lab | Topic | What You Build or Practice |
+| --- | --- | --- |
+| [0](./exercises/plan-mode-warmup/) | Planning and steering | Plan a change, steer the session, inspect permissions, and verify a fix |
+| [1](./exercises/java-spring-boot/) | Java and Spring Boot | A validated task-management REST API with tests and OpenAPI docs |
+| [2](./exercises/python-refactoring/) | Python refactoring | A typed, tested, and maintainable version of a legacy application |
+| [3](./exercises/react-forms/) | React and TypeScript | An accessible multi-step registration form using React Hook Form and Zod |
+| [4](./exercises/microservices/) | Distributed systems | An event-driven, multi-language system backed by RabbitMQ and databases |
+| [5](./exercises/skills-creation/) | Agent Skills | A reusable conventional-commit skill with supporting references |
+| [6](./exercises/mcp-context7/) | MCP | A Context7 integration for working with current library documentation |
+
+Labs 1–4 are intentionally larger than a single workshop session. The instructor may assign selected steps or use portions as follow-up practice.
+
+## Repository Layout
 
 ```text
-$skill-creator
-$skill-installer linear
-$create-plan
+.
+├── slides.md                 # Main Slidev presentation
+├── exercises/                # Lab instructions and starter projects
+├── config-examples/          # Example Codex TOML configurations
+├── prompts/                  # Reusable custom prompt examples
+├── scripts/                  # Supporting workshop scripts
+├── docs/
+│   ├── MODEL-SELECTION.md    # Model selection guidance
+│   └── TROUBLESHOOTING.md    # Common setup and runtime issues
+└── exports/                  # Generated slide exports
 ```
+
+## Presentation Commands
+
+```bash
+npm run dev          # Start Slidev in development mode
+npm run build        # Build the static presentation
+npm run export       # Export with Slidev defaults
+npm run export-pdf   # Export the presentation as PDF
+npm run format       # Format repository files with Prettier
+```
+
+## A Practical Codex Workflow
+
+1. Open the relevant project directory and read its `AGENTS.md` file.
+2. Start Codex with `codex` and describe the outcome you want.
+3. Ask for a plan before broad or high-risk changes.
+4. Use `workspace-write` with `on-request` for normal development, or `read-only` for analysis and review.
+5. Inspect the diff, run the project's tests, and review generated code before committing it.
+6. Add durable project conventions to `AGENTS.md`; turn repeatable workflows into skills.
+
+Useful commands include:
+
+```bash
+codex                         # Start an interactive session
+codex exec "prompt"           # Run a non-interactive task
+codex resume --last           # Resume the latest session
+codex review --uncommitted    # Review local uncommitted changes
+codex mcp list                # List configured MCP servers
+codex doctor                  # Diagnose the local Codex setup
+```
+
+Run `codex --help` and use `/help` inside an interactive session for the commands supported by your installed release.
+
+## Configuration and Examples
+
+The [`config-examples`](./config-examples/) directory contains configurations ranging from a minimal starting point to profiles for quick, thorough, local-model, and advanced workflows. Treat them as examples: review the settings before copying them into your environment, and check the current configuration reference because Codex releases frequently.
+
+The [`prompts`](./prompts/) directory includes reusable examples for refactoring, test generation, security audits, performance work, pull-request review, and API upgrades.
+
+## Intentional Vulnerabilities
+
+Some starter projects contain outdated or vulnerable dependencies on purpose. They support exercises in dependency analysis, review, and remediation. Dependabot alerts for those files are therefore expected; do not bulk-update them without considering the associated lab.
+
+## Troubleshooting
+
+Start with:
+
+```bash
+codex doctor
+```
+
+Then consult the [troubleshooting guide](./docs/TROUBLESHOOTING.md) for installation, authentication, sandbox, MCP, model, and exercise-specific issues.
 
 ## Resources
 
-### Course Materials
-- [Course Slides](./slides.md) - Full Slidev presentation
-- [Exercises](./exercises/) - Hands-on labs with starter code
-- [Troubleshooting Guide](./docs/TROUBLESHOOTING.md) - Common issues and solutions
-- [Model Selection Guide](./docs/MODEL-SELECTION.md) - Cost/performance optimization
-
-### Official Documentation
-- [Codex CLI Documentation](https://learn.chatgpt.com/docs/codex/cli)
-- [Codex App Documentation](https://learn.chatgpt.com/docs/app)
-- [Codex MCP Documentation](https://learn.chatgpt.com/docs/extend/mcp)
-- [Codex GitHub Repository](https://github.com/openai/codex)
-- [Agent Skills Documentation](https://learn.chatgpt.com/docs/build-skills)
-- [Skills Catalog](https://github.com/openai/skills)
-- [Model Context Protocol](https://modelcontextprotocol.io)
-- [agentskills.io Specification](https://agentskills.io)
+- [Course slides](./slides.md)
+- [Exercise index](./exercises/)
+- [Model selection guide](./docs/MODEL-SELECTION.md)
+- [Official Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli)
+- [Official `AGENTS.md` documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [Official Codex repository](https://github.com/openai/codex)
 
 ## Instructor
 
-**Kenneth Kousen**
-- President, Kousen IT, Inc.
-- Author & Technical Trainer
-- ken.kousen@kousenit.com
-- https://www.kousenit.com
+**Kenneth Kousen**  
+President, Kousen IT, Inc.  
+[kousenit.com](https://www.kousenit.com) · [ken.kousen@kousenit.com](mailto:ken.kousen@kousenit.com)
 
 ## Contributing
 
-Found an issue or want to contribute? Please:
-1. Open an issue on GitHub
-2. Submit a pull request
-3. Share your experience
+Issues and pull requests are welcome. When changing course content, keep examples aligned across the slides, exercise instructions, starter projects, and configuration samples. After changing slides, verify the deck locally and regenerate the PDF export.
 
 ## License
 
-This training material is licensed under the MIT License. See [LICENSE](./LICENSE) file for details.
-
-## Acknowledgments
-
-- OpenAI for Codex
-- The open-source community for MCP tools
-
----
-
-**Ready to start?** Navigate to the [exercises](./exercises/) directory and begin with Lab 1!
+This project is available under the [MIT License](./LICENSE).
